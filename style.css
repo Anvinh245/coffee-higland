@@ -1,0 +1,436 @@
+/* =======================
+   BIẾN CHUNG VÀ THIẾT LẬP
+======================== */
+:root {
+    --highlands-red: #B22830;
+    --background-beige: #fdfaf7;
+    --text-dark: #333;
+    --text-red: #b22830;
+    --cream-light: #fbf8f2; /* Thêm màu kem cho section rewards */
+}
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: var(--background-beige);
+    color: var(--text-dark);
+}
+
+.container {
+    max-width: 1200px; /* Tăng nhẹ cho vừa banner */
+    margin: 0 auto;
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* =======================
+   1. HEADER (MENU)
+======================== */
+.main-header {
+    background-color: var(--highlands-red);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+}
+
+.navbar .logo img {
+    height: 50px;
+}
+
+.navbar ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.navbar ul a {
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+    font-size: 14px;
+    text-transform: uppercase;
+}
+
+.navbar .nav-links-right .fa-location-dot,
+.navbar .nav-links-right .fa-globe {
+    margin-right: 5px;
+}
+
+/* =======================
+   2. HERO SLIDER (BANNER MỚI)
+======================== */
+.hero-slider {
+    width: 100%;
+    position: relative; /* Quan trọng: để định vị các slide, nút, và dấu chấm */
+    overflow: hidden; /* Ẩn các slide khác */
+}
+
+.slides-container {
+    position: relative;
+    width: 100%;
+    /* Kỹ thuật giữ tỷ lệ khung hình 
+      (45% = chiều cao bằng 45% chiều rộng)
+      Gần giống tỷ lệ banner của Highlands
+    */
+    padding-top: 45%; 
+}
+
+.slide {
+    position: absolute; /* Xếp chồng các slide lên nhau */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0; /* Ẩn tất cả slide */
+    transition: opacity 1s ease-in-out; /* Hiệu ứng mờ (fade) */
+    visibility: hidden; /* Ẩn hoàn toàn khỏi trình duyệt */
+}
+
+.slide.active {
+    opacity: 1; /* Chỉ hiện slide có class active */
+    visibility: visible;
+}
+
+.slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Đảm bảo ảnh lấp đầy khung, không bị méo */
+}
+
+/* Nút trên banner */
+.hero-btn {
+    position: absolute;
+    bottom: 15%; /* Vị trí của nút */
+    right: 15%; /* Vị trí của nút */
+    z-index: 10; /* Nằm trên ảnh */
+}
+
+/* Dấu chấm điều hướng */
+.slider-dots {
+    position: absolute;
+    bottom: 20px; /* Nằm cách đáy 20px */
+    left: 50%;
+    transform: translateX(-50%); /* Căn giữa hoàn hảo */
+    display: flex;
+    gap: 10px;
+    z-index: 10;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.6); /* Màu trắng mờ */
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.dot.active {
+    background-color: white; /* Màu trắng rõ khi active */
+}
+
+
+/* =======================
+   3. NÚT BẤM (BUTTONS)
+======================== */
+.btn {
+    padding: 12px 28px;
+    border-radius: 25px;
+    font-weight: bold;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    border: none;
+    font-size: 14px;
+}
+.btn-primary { /* Nút "LÊN KÈO NGAY!" */
+    background-color: white;
+    color: var(--text-red);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+.btn-outline { /* Nút "THAM GIA NGAY" */
+    background-color: transparent;
+    color: var(--text-dark);
+    border: 1px solid var(--text-dark);
+    transition: all 0.3s ease;
+}
+.btn-outline:hover {
+    background-color: var(--text-dark);
+    color: white;
+}
+
+/* =======================
+   LAYOUT 2 CỘT CHUNG (REWARDS, STORE, MERCH)
+======================== */
+.two-column {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    padding: 60px 0;
+}
+.two-column .column-left,
+.two-column .column-right {
+    flex: 1; 
+}
+.two-column .column-left img,
+.two-column .column-right img {
+    width: 100%;
+    border-radius: 12px;
+}
+.two-column .text-center { text-align: center; }
+.two-column .text-left { text-align: center; }
+
+.two-column h2 {
+    font-size: 32px;
+    margin: 10px 0;
+}
+.two-column h3 {
+    font-size: 18px;
+    font-weight: normal;
+    color: var(--text-red);
+    margin: 0;
+}
+.two-column p {
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+/* =======================
+   TÙY CHỈNH RIÊNG CHO SECTION REWARDS
+======================== */
+.rewards-section .two-column {
+    gap: 0; /* Bỏ khoảng cách vì 2 cột có nền khác nhau */
+}
+
+.rewards-section .column-left {
+    /* SỬA LỖI: Dùng 'flex' để ghi đè hoàn toàn 
+       (flex-grow: 0, flex-shrink: 0, flex-basis: 60%) 
+    */
+    flex: 0 0 60%; 
+    background-color: var(--cream-light); /* Nền màu kem nhạt */
+    padding: 50px 40px; /* Thêm đệm cho cột */
+    border-radius: 12px 0 0 12px; /* Bo góc chỉ bên trái */
+}
+
+.rewards-section .column-right {
+    /* SỬA LỖI: Dùng 'flex' để ghi đè hoàn toàn
+       (flex-grow: 0, flex-shrink: 0, flex-basis: 40%) 
+    */
+    flex: 0 0 40%;
+    padding: 50px 40px; /* Thêm đệm cho cột */
+}
+
+
+/* =======================
+   4. GRID "ĐỒNG HÀNH"
+======================== */
+.dong-hanh-section {
+     padding: 60px 0;
+    }
+    .section-title {
+     text-align: center;
+     font-size: 28px;
+     font-weight: 700;
+     color: #333;
+     margin-bottom: 30px;
+    }
+    .grid-container {
+     display: grid;
+     grid-template-columns: repeat(6, 1fr);
+     gap: 20px;
+    }
+    .card-item {
+     grid-column: span 2; 
+     text-align: center;
+     position: relative;
+     border-radius: 12px; /* Thêm bo góc cho card */
+     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); /* Thêm bóng cho card */
+     background-color: white; /* Thêm nền trắng cho card */
+     overflow: hidden; /* Ẩn phần ảnh thừa */
+     transition: transform 0.3s ease; /* Thêm transition cho .wide */
+    }
+    .card-item.wide {
+     grid-column: span 3; 
+    }
+    .card-item img {
+     width: 100%;
+     border-radius: 12px; /* Bỏ bo góc của ảnh đi, để bo góc của card-item */
+     /* box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); */ /* Bỏ bóng của ảnh, chuyển lên card-item */
+     /* transition: transform 0.3s ease; */ /* Xóa transition ở đây */
+     display: block; /* Thêm để sửa lỗi khoảng trắng */
+    }
+    
+    /* CẬP NHẬT: Thêm hiệu ứng hover cho .card-item.wide (như đã làm trước đó) */
+    .card-item.wide:hover {
+     transform: translateY(-5px);
+    }
+    
+    
+    .card-item h3 {
+     font-size: 16px;
+     /* CẬP NHẬT: Đổi màu mặc định thành đen (Đã đúng) */
+     color: var(--text-dark); 
+     font-weight: 700;
+     margin-top: 15px;
+     padding-bottom: 20px; /* Thêm padding dưới */
+     transition: color 0.3s ease; /* Thêm hiệu ứng chuyển màu */
+    }
+    
+    /* CẬP NHẬT: Thêm hiệu ứng hover cho H3 (Đã đúng) */
+    .card-item:hover h3 {
+     color: var(--text-red);
+    }
+    
+    
+    /* CẬP NHẬT: Thêm lại mũi tên cho 3 card đầu */
+    .card-item::after {
+     content: '\2192'; /* Mã Unicode cho mũi tên → */
+     position: absolute;
+     /* Căn vị trí phía trên H3 (padding-bottom 20px + ~10px) */
+     bottom: 30px; 
+     right: 20px;
+     font-size: 22px;
+     font-weight: bold;
+     color: #ddd; /* Màu xám rất nhạt */
+     transition: all 0.3s ease;
+    }
+    
+    .card-item:hover::after {
+    color: var(--text-red); /* Đổi màu đỏ khi hover */
+     right: 15px; /* Tạo hiệu ứng di chuyển nhẹ */
+    }
+/* CẬP NHẬT: Ẩn mũi tên cho 2 card 'wide' */
+.card-item.wide::after {
+    content: '';
+    display: none;
+}
+
+
+/* =======================
+   5 & 6. STORE & MERCH
+======================== */
+.store-locator-section {
+    background-color: var(--cream-light); /* Nền màu kem nhạt */
+}
+.merch-section {
+    background-color: var(--cream-light); /* Nền màu kem nhạt */
+}
+
+/* =======================
+   7. FOOTER
+======================== */
+.main-footer {
+    background-color: var(--highlands-red);
+    color: white;
+    padding: 40px 0 20px 0;
+    margin-top: 40px;
+}
+.footer-grid {
+    display: grid;
+    /* 2fr cho cột logo, 1fr cho các cột còn lại */
+    grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+    gap: 30px;
+}
+.footer-logo {
+    height: 60px;
+}
+.footer-col h3 {
+    font-size: 16px;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+}
+.footer-col ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.footer-col ul li {
+    margin-bottom: 10px;
+}
+.footer-col ul a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+.social-icons a {
+    color: white;
+    margin-right: 15px;
+    font-size: 24px;
+}
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+    text-align: center;
+    padding-top: 20px;
+    margin-top: 30px;
+    font-size: 14px;
+}
+
+
+/* =======================
+   RESPONSIVE (Đơn giản)
+======================== */
+@media (max-width: 992px) {
+    .navbar ul { gap: 10px; }
+    .navbar ul a { font-size: 12px; }
+    
+    .grid-container {
+        grid-template-columns: repeat(2, 1fr); /* Chuyển thành 2 cột */
+    }
+    .card-item { grid-column: span 1; }
+    .card-item.wide { grid-column: span 1; }
+    
+    .footer-grid {
+        grid-template-columns: 1fr 1fr 1fr; /* 3 cột */
+    }
+}
+
+@media (max-width: 768px) {
+    /* Stack (xếp chồng) các layout 2 cột */
+    .two-column {
+        flex-direction: column;
+    }
+    
+    .navbar {
+        flex-direction: column;
+        gap: 10px;
+    }
+    .navbar .logo { order: -1; } /* Đẩy logo lên đầu */
+
+    .footer-grid {
+        grid-template-columns: 1fr 1fr; /* 2 cột */
+    }
+    
+    /* Điều chỉnh banner trên di động */
+    .slides-container {
+        padding-top: 100%; /* Banner cao hơn trên di động (tỷ lệ 1:1) */
+    }
+    .hero-btn {
+        bottom: 10%;
+        right: 50%;
+        transform: translateX(50%);
+        white-space: nowrap;
+        padding: 10px 20px;
+        font-size: 12px;
+    }
+    .slider-dots {
+        bottom: 10px;
+    }
+}
+
+
+
+

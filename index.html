@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Highlands Coffee Clone</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Link Font Awesome của bạn -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container">
+            <nav class="navbar">
+                <ul class="nav-links-left">
+                    <li><a href="#">THỰC ĐƠN</a></li>
+                    <li><a href="#">VỀ HIGHLANDS</a></li>
+                    <li><a href="#">CỬA HÀNG</a></li>
+                    <li><a href="#">TIN TỨC</a></li>
+                </ul>
+                <div class="logo">
+                    <!-- Sửa đường dẫn logo (bỏ "image/") -->
+                    <img src="image/logo.png" alt="Highlands Coffee Logo">
+                </div>
+                <ul class="nav-links-right">
+                    <li><a href="#">GIAO HÀNG</a></li>
+                    <li><a href="#"><i class="fa-solid fa-location-dot"></i> TÌM KIẾM CỬA HÀNG</a></li>
+                    <li><a href="#"><i class="fa-solid fa-globe"></i> VN | EN</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- =======================
+             BANNER TỰ CHẠY (SLIDER)
+        ======================== -->
+        <section class="hero-slider">
+            <div class="slides-container">
+                <!-- Slide 1 (PhinDi) -->
+                <div class="slide active">
+                    <!-- Sửa đường dẫn banner (bỏ "image/") -->
+                    <img src="image/download (1).jpg" alt="PhinDi Tặng 2PM">
+                    <button class="btn btn-primary hero-btn">LÊN KÈO NGAY!</button>
+                </div>
+                
+                <!-- Slide 2 (Mộng Mơ Tây Bắc) -->
+                <div class="slide">
+                    <!-- Sửa đường dẫn banner (bỏ "image/") -->
+                    <img src="image/download.jpg" alt="Mộng Mơ Tây Bắc">
+                    <button class="btn btn-primary hero-btn">THỬ NGAY!</button>
+                </div>
+                
+                <!-- Thêm slide 3 nếu muốn -->
+                
+                <div class="slide">
+                    <img src="image/images.jpg" alt="Banner Khác">
+                    <button class="btn btn-primary hero-btn">XEM THÊM</button>
+                </div>
+                
+            </div>
+            
+            <!-- Dấu chấm điều hướng -->
+            <div class="slider-dots">
+                <span class="dot active" data-slide="0"></span>
+                <span class="dot" data-slide="1"></span>
+                <span class="dot" data-slide="2"></span> 
+            </div>
+        </section>
+
+
+        <section class="rewards-section">
+            <div class="container two-column">
+                <div class="column-left">
+                    <!-- Sửa đường dẫn ảnh (bỏ "image/") -->
+                    <img src="image/image-left.jpg" alt="Highlands Rewards App">
+                </div>
+                <div class="column-right text-center">
+                    <h2>Highlands Rewards</h2>
+                    <h3>Tích điểm tại quầy, Ưu đãi mê say</h3>
+                    <button class="btn btn-outline">THAM GIA NGAY</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="dong-hanh-section">
+            <div class="container">
+                <h2 class="section-title">Đồng Hành Cùng Highlands</h2>
+                <div class="grid-container">
+                    <!-- Sửa đường dẫn ảnh... -->
+                    <div class="card-item">
+                        <img src="image/WEB_Banner.png" alt="Highlands Reward">
+                        <h3>HIGHLAND REWARD</h3>
+                    </div>
+                    <div class="card-item">
+                        <img src="image/card.jpg" alt="Thẻ Highland">
+                        <h3>THẺ HIGHLAND</h3>
+                    </div>
+                    <div class="card-item">
+                        <img src="image/job.jpg" alt="Cơ Hội Nghề Nghiệp">
+                        <h3>CƠ HỘI NGHỀ NGHIỆP</h3>
+                    </div>
+                    <div class="card-item wide">
+                        <img src="image/coffee.jpg" alt="Nước Ngon Thượng Vị">
+                        <h3>NƯỚC NGON THƯỢNG VỊ</h3>
+                    </div>
+                    <div class="card-item wide">
+                        <img src="image/food.png" alt="Bánh Ngon No Đầy">
+                        <h3>BÁNH NGON NO ĐẦY</h3>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="store-locator-section">
+            <div class="container two-column">
+                <div class="column-left text-left">
+                    <h3>Cửa Hàng</h3>
+                    <h2>Highlands Gần Bạn</h2>
+                    <p>Bạn ở đâu, có Highlands ở đó!</p>
+                    <button class="btn btn-outline">KHÁM PHÁ NGAY</button>
+                </div>
+                <div class="column-right">
+                    <img src="image/store.jpg" alt="Cửa hàng Highlands">
+                </div>
+            </div>
+        </section>
+
+        <section class="merch-section">
+            <div class="container two-column">
+                <div class="column-left">
+                    <img src="image/cup.png" alt="Golden Memories">
+                </div>
+                <div class="column-right text-left">
+                    <h3>Merchandise</h3>
+                    <h2>Bình chất Ly chất</h2>
+                    <p>Khám phá các mẫu merchandise phiên bản giới hạn</p>
+                    <button class="btn btn-outline">ĐẶT HÀNG NGAY</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <img src="image/logo.png" alt="Logo" class="footer-logo">
+                </div>
+                <div class="footer-col">
+                    <h3>VỀ HIGHLANDS</h3>
+                    <ul>
+                        <li><a href="#">Nguồn gốc</a></li>
+                        <li><a href="#">Dịch vụ</a></li>
+                        <li><a href="#">Nghề nghiệp</a></li>
+                        <li><a href="#">Liên hệ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>HỆ THỐNG CỬA HÀNG</h3>
+                    <ul>
+                        <li><a href="#">Tìm cửa hàng gần nhất</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>TIN TỨC</h3>
+                </div>
+                <div class="footer-col">
+                    <h3>THEO DÕI CHÚNG TÔI</h3>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Highlands Coffee. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT CHO SLIDER (Giữ nguyên) -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const slides = document.querySelectorAll(".hero-slider .slide");
+            const dots = document.querySelectorAll(".hero-slider .dot");
+            
+            if (slides.length === 0) return;
+
+            let currentSlide = 0;
+            const slideInterval = 5000; 
+
+            function showSlide(index) {
+                slides[currentSlide].classList.remove("active");
+                dots[currentSlide].classList.remove("active");
+                currentSlide = index;
+                slides[currentSlide].classList.add("active");
+                dots[currentSlide].classList.add("active");
+            }
+
+            dots.forEach(dot => {
+                dot.addEventListener("click", () => {
+                    const slideIndex = parseInt(dot.getAttribute("data-slide"));
+                    showSlide(slideIndex);
+                    resetInterval(); 
+                });
+            });
+
+            function nextSlide() {
+                let newSlide = (currentSlide + 1) % slides.length;
+                showSlide(newSlide);
+            }
+
+            let autoSlideInterval = setInterval(nextSlide, slideInterval);
+
+            function resetInterval() {
+                clearInterval(autoSlideInterval);
+                autoSlideInterval = setInterval(nextSlide, slideInterval);
+            }
+        });
+    </script>
+
+</body>
+</html>
+
